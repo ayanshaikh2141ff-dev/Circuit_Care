@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>CircuitCare | My Electronics Project Lab</title>
+<style>
+:root{--bg:#10131b;--panel:#1b202c;--panel2:#151a24;--cyan:#a78bfa;--blue:#5b8cff;--green:#7ee0b5;--orange:#f6bd60;--red:#ff7185;--text:#f2f1fa;--muted:#a8afc2;--line:#343b4c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#292344 0,#10131b 45%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 15px;border-bottom:1px solid var(--line);background:#071426cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:11px;align-items:center}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#a78bfa,#5b8cff);display:grid;place-items:center;color:#061426;font-size:24px;font-weight:900;box-shadow:0 0 25px #38d9f555}.brand h1{font-size:19px;margin:0;letter-spacing:.4px}.brand small{color:var(--muted);font-size:11px}.live{font-size:11px;color:var(--green);border:1px solid #45e0a155;border-radius:30px;padding:7px 10px}
+main{max-width:1050px;margin:0 auto;padding:22px 16px 45px}.hero{padding:22px 20px;border:1px solid #28516c;border-radius:20px;background:linear-gradient(120deg,#28243f,#1b202c 65%,#202c40);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #38d9f533;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 22px #38d9f50b,0 0 0 48px #38d9f508}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(25px,5vw,38px);line-height:1.12;margin:9px 0}.hero p{max-width:650px;color:#bfd0e1;font-size:14px;line-height:1.6;margin:0}.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.stat{font-size:11px;padding:7px 10px;border-radius:8px;background:#071a30;border:1px solid #28465e;color:#c7d9e9}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;margin-top:17px}.panel{background:linear-gradient(160deg,#10243b,#0b1b2e);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}.panel h3{margin:0 0 5px;font-size:16px}.sub{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 15px}
+.circuit{height:190px;background:#061426;border:1px solid #1b3a54;border-radius:13px;position:relative;overflow:hidden;display:grid;place-items:center}.circuit svg{width:100%;height:100%}.trace{stroke:#1d6680;stroke-width:3;fill:none;stroke-dasharray:7 8;animation:flow 2s linear infinite}.node{fill:#38d9f5;filter:drop-shadow(0 0 5px #38d9f5)}.pulse{animation:pulse 1.5s ease-in-out infinite}.circuit-label{position:absolute;bottom:9px;left:12px;color:#7fa9c5;font-size:10px;letter-spacing:1px}
+@keyframes flow{to{stroke-dashoffset:-30}}@keyframes pulse{50%{opacity:.3;filter:drop-shadow(0 0 12px #38d9f5)}}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.symptoms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.symptom{background:#0a1a2d;border:1px solid #29445e;border-radius:12px;padding:13px;text-align:left;color:var(--text);cursor:pointer;transition:.2s;font:inherit}.symptom:hover,.symptom.selected{border-color:var(--cyan);background:#10314a;transform:translateY(-2px)}.symptom .emoji{font-size:23px;display:block;margin-bottom:6px}.symptom strong{font-size:13px;display:block}.symptom small{font-size:10px;color:var(--muted)}
+button{font:inherit}.primary,.secondary,.choice{border:0;border-radius:10px;padding:11px 14px;cursor:pointer;font-weight:750;transition:.2s}.primary{background:linear-gradient(100deg,var(--cyan),#6b9cff);color:#041426}.primary:disabled{opacity:.35;cursor:not-allowed}.secondary{background:#17324c;color:#d9eafa;border:1px solid #31516d}.primary:hover,.secondary:hover,.choice:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.progress{height:6px;background:#071426;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:.35s}
+.question{animation:pop .25s ease}.question h4{font-size:16px;margin:5px 0 12px}.choice{display:block;width:100%;text-align:left;margin:8px 0;background:#0a1b2e;color:#dceeff;border:1px solid #29445e;font-size:13px}.choice:before{content:"›";color:var(--cyan);font-size:18px;margin-right:9px}.result{border-radius:13px;padding:14px;background:#0b2530;border:1px solid #2c806c;animation:pop .3s}.result h4{margin:0 0 8px;color:var(--green)}.result p,.result li{font-size:12px;line-height:1.6;color:#d1e2ed}.result ul{padding-left:19px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool{background:#0a1b2e;border:1px solid #29445e;border-radius:12px;padding:12px}.tool label{display:block;font-size:11px;color:var(--muted);margin:7px 0 4px}.tool input,.tool select{width:100%;background:#071426;border:1px solid #34516a;border-radius:8px;padding:10px;color:white;font-size:14px}.output{color:var(--green);font-weight:800;font-size:13px;margin-top:9px;min-height:20px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:17px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:#1b202c;color:#c9c7d8;border-radius:30px;padding:9px 13px;font-size:12px;cursor:pointer}.tab.active{background:#153d56;border-color:var(--cyan);color:white}
+.hidden{display:none!important}.info-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.info{background:#0a1b2e;border:1px solid #29445e;border-radius:11px;padding:12px}.info b{font-size:13px}.info p{font-size:11px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+.history-item{font-size:12px;padding:10px 0;border-bottom:1px solid #203c55;color:#c8d9e7}.history-item:last-child{border:0}
+footer{text-align:center;color:#7893ab;font-size:10px;padding:18px 8px;line-height:1.7}
+.notice{font-size:11px;color:#ffd28b;background:#302516;border:1px solid #72532b;padding:10px;border-radius:10px;line-height:1.5;margin-top:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:19px 16px}.panel{padding:14px}.brand h1{font-size:17px}.live{font-size:9px}.circuit{height:165px}}
+@media(max-width:380px){.symptoms,.tools,.info-list{grid-template-columns:1fr}.stats{gap:6px}}
+
+/* Student-made project notebook theme */
+:root{--bg:#f4f0e6;--panel:#fffdf6;--panel2:#f7f3e9;--cyan:#147d78;--blue:#4776a8;--green:#3b8d68;--orange:#d98236;--red:#c75d5d;--text:#27343a;--muted:#66777b;--line:#d8d0bf}
+body{background-color:#f4f0e6!important;background-image:radial-gradient(#d9d1bf 0.7px,transparent 0.7px)!important;background-size:16px 16px!important;color:#27343a!important;font-family:"Trebuchet MS",system-ui,sans-serif!important}
+header{background:#fffdf2ee!important;border-bottom:2px solid #d8d0bf!important;backdrop-filter:blur(8px)}
+.brand h1,.hero h2,h3{font-family:"Trebuchet MS",system-ui,sans-serif;letter-spacing:.2px}
+.logo{background:#d8eee5!important;color:#17645f!important;box-shadow:3px 3px 0 #b8cfc5!important;border:1px solid #8bb6a5}
+.live{color:#28734f!important;border-color:#9cc7aa!important;background:#eff8ed}
+.panel,.tool,.card,.stat{background:#fffdf6!important;color:#27343a!important;border:1.5px solid #d8d0bf!important;box-shadow:3px 4px 0 #e3dccd!important}
+.hero{background:#e2f0e9!important;border:2px dashed #82a99a!important;box-shadow:4px 5px 0 #d6dfd5!important}
+.hero p,.sub{color:#5e7071!important}
+.eyebrow{color:#147d78!important}
+button.primary,.primary{background:#147d78!important;color:white!important;border:1px solid #0f6965!important;box-shadow:2px 3px 0 #a9c7bb}
+button.secondary,.secondary{background:#fff9e9!important;color:#43535a!important;border:1px solid #cfc4ad!important;box-shadow:2px 2px 0 #e4dccb}
+.symptom{background:#fffdf6!important;color:#27343a!important;border:1.5px dashed #b9ad96!important;box-shadow:2px 3px 0 #e7dfd0}
+.symptom strong{color:#27343a!important}
+.notice{background:#fff5dc!important;color:#665333!important;border:1px dashed #d8b66f!important}
+.result{background:#eef6f0!important;color:#273c35!important;border:1.5px solid #b7d1bd!important}
+input,select,textarea{background:#fffef9!important;color:#27343a!important;border:1px solid #cfc6b5!important}
+#builderBoard{background:#fffef8!important;border:2px dashed #b9ad96!important;border-radius:14px!important;background-image:linear-gradient(#e8e2d5 1px,transparent 1px),linear-gradient(90deg,#e8e2d5 1px,transparent 1px)!important;background-size:22px 22px!important}
+#builderBoard .student-part{background:#fffdf5!important;border:2px solid #8db5a6!important;box-shadow:2px 3px 0 #d9e2d8!important;color:#27343a!important}
+#builderBoard .terminal{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d98236;border:2px solid #fff;box-shadow:0 0 0 1px #b66d2c;vertical-align:middle}
+#builderBoard .wire-segment{display:inline-flex;align-items:center;gap:4px;margin:0 2px;color:#147d78;font-size:17px;font-weight:900}
+#builderBoard .branch-card{background:#f7fbf5!important;border:1.5px dashed #9bb9a6!important}
+#wirePanel{background:#f0f6f1;border:1.5px dashed #94b4a0;border-radius:12px;padding:12px;margin-top:14px}
+#wireList .wire-item{display:flex;align-items:center;gap:9px;padding:7px 4px;border-bottom:1px dashed #cbd8cd;font-size:12px}
+#wireList .wire-swatch{height:5px;width:44px;border-radius:5px;display:inline-block;flex:none}
+
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">⌁</div><div><h1>CIRCUITCARE</h1><small>MY ELECTRONICS PROJECT LAB</small></div></div><div class="live">● SYSTEM READY</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">ELECTRONICS • LEARN • DIAGNOSE</div><h2>Find the fault.<br><span style="color:var(--cyan)">Understand the circuit.</span></h2><p>An interactive learning tool that guides you through common low-voltage circuit problems with simple checks, explanations and useful calculators.</p><div class="stats"><span class="stat">Series + parallel builder</span><span class="stat">12 component types</span><span class="stat">Offline-ready</span></div></section>
+<div class="tabs"><button class="tab active" data-tab="diagnose">⌁ Diagnose</button><button class="tab" data-tab="calculators">▦ Calculators</button><button class="tab" data-tab="components">◈ Components</button><button class="tab" data-tab="history">◷ History</button><button class="tab" data-tab="lab">⚡ Circuit Lab</button><button class="tab" data-tab="quiz">✦ Quiz</button><button class="tab" data-tab="about">ⓘ About</button><button class="tab" data-tab="builder">▱ 2D Builder</button></div>
+<section id="diagnose" class="grid">
+<div class="panel"><h3>01 / Select a symptom</h3><p class="sub">Choose what is happening in your low-voltage project.</p>
+<div class="symptoms">
+<button class="symptom" data-type="led"><span class="emoji">💡</span><strong>LED not glowing</strong><small>LED circuit problem</small></button>
+<button class="symptom" data-type="motor"><span class="emoji">⚙️</span><strong>Motor not running</strong><small>DC motor problem</small></button>
+<button class="symptom" data-type="buzzer"><span class="emoji">🔔</span><strong>Buzzer is silent</strong><small>Buzzer circuit problem</small></button>
+<button class="symptom" data-type="intermittent"><span class="emoji">⚡</span><strong>Works sometimes</strong><small>Intermittent connection</small></button>
+</div>
+<div class="circuit" style="margin-top:13px">
+<svg viewBox="0 0 500 190" aria-label="Animated illustrative circuit"><path class="trace" d="M65 95 H150 V45 H350 V95 H435 M150 95 V145 H350 V95"/><path d="M65 72 V118 M78 82 V108 M435 72 V118" stroke="#38d9f5" stroke-width="4" stroke-linecap="round"/><rect x="205" y="32" width="75" height="26" rx="5" fill="#173b55" stroke="#38d9f5"/><path d="M220 45h12l8-9 8 18 8-9h12" stroke="#38d9f5" fill="none" stroke-width="2"/><circle class="node pulse" cx="150" cy="95" r="5"/><circle class="node pulse" cx="350" cy="95" r="5"/><path d="M340 82l20 26m0-26l-20 26" stroke="#45e0a1" stroke-width="3"/><text x="65" y="138" fill="#9ab0c7" font-size="10">POWER</text><text x="220" y="22" fill="#9ab0c7" font-size="10">COMPONENT</text><text x="380" y="138" fill="#9ab0c7" font-size="10">OUTPUT</text></svg><div class="circuit-label">LIVE CIRCUIT VISUAL • ILLUSTRATIVE ONLY</div></div>
+<div id="wizard" style="margin-top:15px"><p class="sub">Select a symptom above to start your guided diagnosis.</p></div>
+</div>
+<aside class="panel"><h3>Diagnostic guide</h3><p class="sub">A safe order for checking a simple circuit.</p>
+<div class="info-list" style="grid-template-columns:1fr"><div class="info"><b>1. Power source</b><p>Check the battery rating, polarity and condition.</p></div><div class="info"><b>2. Connections</b><p>Look for loose wires and incorrect connections.</p></div><div class="info"><b>3. Component</b><p>Check whether the component is suitable and undamaged.</p></div><div class="info"><b>4. Circuit path</b><p>Check for an open connection or incorrect placement.</p></div></div>
+<div class="notice">Safety first: Disconnect the battery before changing wires. This project covers small, battery-powered circuits only. Never troubleshoot household mains electricity.</div>
+</aside></section>
+<section id="calculators" class="hidden">
+<div class="panel"><h3>02 / Electronics calculators</h3><p class="sub">Try these tools to understand basic electrical values.</p><div class="tools">
+<div class="tool"><b>Ohm's Law</b><label>Voltage (V)</label><input id="voltage" type="number" min="0" step="any" placeholder="e.g. 9"><label>Resistance (Ω)</label><input id="resistance" type="number" min="0.0001" step="any" placeholder="e.g. 220"><button class="primary" style="margin-top:10px;width:100%" onclick="calcCurrent()">Calculate current</button><div class="output" id="currentOut">Current: —</div></div>
+<div class="tool"><b>LED resistor helper</b><label>Supply voltage (V)</label><input id="supply" type="number" min="0" step="any" placeholder="e.g. 5"><label>LED forward voltage (V)</label><input id="forward" type="number" min="0" step="any" placeholder="e.g. 2"><label>Target current (mA)</label><input id="milliamps" type="number" min="0.1" step="any" value="10"><button class="primary" style="margin-top:10px;width:100%" onclick="calcResistor()">Find resistor</button><div class="output" id="resistorOut">Resistor: —</div></div>
+</div><div class="notice">Calculator values are educational estimates. Use a suitable resistor and check component datasheets. Do not connect an LED directly across a battery without current limiting.</div></div>
+</section>
+<section id="components" class="hidden">
+<div class="panel"><h3>03 / Component library</h3><p class="sub">Know the parts before troubleshooting them.</p><div class="info-list">
+<div class="info"><b>🔋 Battery</b><p>Supplies DC electrical energy. Check voltage, polarity and capacity.</p></div>
+<div class="info"><b>〰️ Resistor</b><p>Opposes current flow. Used for current limiting, voltage division and biasing.</p></div>
+<div class="info"><b>💡 LED</b><p>A light-emitting diode. It is polarised and normally needs a series resistor.</p></div>
+<div class="info"><b>⚙️ DC motor</b><p>Converts electrical energy into rotation. Check rated voltage and stall current.</p></div>
+<div class="info"><b>🔔 Buzzer</b><p>Produces sound. Active buzzers make a tone with DC; passive types need a signal.</p></div>
+<div class="info"><b>🔌 Jumper wire</b><p>Connects circuit points. A broken or loose wire can create an open circuit.</p></div>
+<div class="info"><b>▰ Capacitor</b><p>Stores energy in an electric field. Used for filtering, timing and smoothing.</p></div>
+<div class="info"><b>➤ Diode</b><p>Allows current mainly in one direction. Check its anode and cathode orientation.</p></div>
+<div class="info"><b>◉ Transistor</b><p>Can act as an electronic switch or amplifier. Common types include NPN and PNP.</p></div>
+<div class="info"><b>☀️ LDR</b><p>A light-dependent resistor whose resistance changes with light level.</p></div>
+<div class="info"><b>↗ Potentiometer</b><p>An adjustable resistor often used to vary voltage or set a control level.</p></div>
+<div class="info"><b>⏻ Push button</b><p>A momentary switch that opens or closes a circuit while pressed.</p></div>
+<div class="info"><b>🔁 Relay</b><p>An electrically operated switch. Its coil and contact ratings must be respected.</p></div>
+<div class="info"><b>🌡️ Temperature sensor</b><p>Detects temperature and produces a changing electrical signal.</p></div>
+<div class="info"><b>📡 Ultrasonic sensor</b><p>Uses sound pulses to estimate distance. Needs a suitable controller and supply.</p></div>
+<div class="info"><b>🧲 Switch</b><p>Opens or closes a circuit path, controlling whether current can flow.</p></div>
+</div></div>
+</section>
+<section id="history" class="hidden"><div class="panel"><h3>04 / Diagnosis history</h3><p class="sub">Your recent completed diagnostic sessions on this page.</p><div id="historyList"><p class="sub">No diagnosis completed yet.</p></div><button class="secondary" onclick="clearHistory()">Clear history</button></div></section>
+
+<section id="lab" class="hidden"><div class="panel">
+<h3>05 / Virtual circuit lab</h3><p class="sub">Build a simple low-voltage LED circuit virtually. Change the values and see how it responds.</p>
+<div class="tools">
+<div class="tool"><b>Power source</b><label>Battery voltage (V)</label><input id="labVoltage" type="number" min="0" max="24" step="0.5" value="9"></div>
+<div class="tool"><b>Current limiter</b><label>Resistor (Ω)</label><input id="labResistance" type="number" min="1" max="100000" value="470"></div>
+<div class="tool"><b>LED specification</b><label>LED forward voltage (V)</label><input id="labLedV" type="number" min="0.1" max="12" step="0.1" value="2"></div>
+<div class="tool"><b>LED target current</b><label>Target current (mA)</label><input id="labLedI" type="number" min="1" max="30" value="10"></div>
+</div>
+<div class="actions"><button class="primary" onclick="runLab()">Run simulation</button><button class="secondary" onclick="resetLab()">Reset values</button><button class="secondary" id="switchBtn" onclick="toggleLabSwitch()">Switch: ON</button></div>
+<div class="circuit" style="margin-top:14px"><svg viewBox="0 0 500 190" role="img" aria-label="Virtual battery resistor LED circuit">
+<path d="M65 95 H160 M245 95 H335 M405 95 H435 V145 H65 V95" stroke="#2b6680" stroke-width="4" fill="none"/>
+<path d="M160 95l10-10 10 20 10-20 10 20 10-20 10 10" stroke="#38d9f5" stroke-width="3" fill="none"/>
+<path d="M335 78v34m13-34v34" stroke="#45e0a1" stroke-width="4"/><path d="M350 78l25-17m-25 17l25 17" stroke="#45e0a1" stroke-width="2"/>
+<path d="M65 77v36m-12-25h24" stroke="#38d9f5" stroke-width="4"/>
+<circle id="labGlow" cx="355" cy="95" r="23" fill="#38d9f5" opacity=".08"/>
+<text x="72" y="60" fill="#9ab0c7" font-size="11">BATTERY</text><text x="170" y="65" fill="#9ab0c7" font-size="11">RESISTOR</text><text x="330" y="45" fill="#9ab0c7" font-size="11">LED</text>
+</svg><div class="circuit-label">SIMULATED DC CIRCUIT • ILLUSTRATIVE ONLY</div></div>
+<div class="result" id="labResult" style="margin-top:13px"><h4>Ready to simulate</h4><p>Enter component values and run the simulation.</p></div>
+<div class="notice">This is a simplified LED model, not a real measurement. Check component datasheets before building a physical circuit.</div>
+</div></section>
+<section id="quiz" class="hidden"><div class="panel"><h3>06 / Electronics knowledge challenge</h3><p class="sub">Test your understanding of basic electronic components and circuit principles.</p>
+<div style="display:flex;justify-content:space-between"><b id="quizCount" style="font-size:12px;color:var(--cyan)">QUESTION 1 / 6</b><b id="quizScore" style="font-size:12px;color:var(--green)">SCORE: 0</b></div><div class="progress"><span id="quizProgress" style="width:16.6%"></span></div><div id="quizArea"></div>
+<div class="actions"><button class="secondary" onclick="restartQuiz()">Restart quiz</button></div></div></section>
+<section id="about" class="hidden"><div class="panel"><h3>07 / About this project</h3><p class="sub">Project documentation and presentation information.</p>
+<div class="info-list">
+<div class="info"><b>Project title</b><p>CircuitCare – Smart Circuit Troubleshooter</p></div>
+<div class="info"><b>Category</b><p>Electronics education and software simulation</p></div>
+<div class="info"><b>Problem</b><p>Beginners can find it difficult to identify faults in simple electronic circuits.</p></div>
+<div class="info"><b>Solution</b><p>A guided diagnostic website with calculators, a virtual circuit lab and a learning quiz.</p></div>
+<div class="info"><b>Technologies</b><p>HTML, CSS and JavaScript. Designed for mobile browsers.</p></div>
+<div class="info"><b>Cost</b><p>₹0 for the offline website version, using free tools.</p></div></div>
+<h3 style="margin-top:20px">How it works</h3><p class="sub">Users select a symptom, answer diagnostic questions and receive possible causes and safe next steps. Calculators apply basic electrical formulas, while the virtual lab demonstrates a simplified circuit model.</p>
+<div class="notice">Limitation: CircuitCare does not connect to sensors or physically test a circuit. Diagnostic results are educational suggestions based on user answers.</div>
+</div></section>
+
+
+<section id="builder" class="hidden">
+ <div class="panel">
+  <h3>08 / Interactive circuit studio</h3>
+  <p class="sub">A student-made space to try ideas, connect parts and learn how circuits work. Choose series, parallel or mixed branches, add components, change resistor values and inspect the calculated results.</p>
+  <div class="tools">
+   <div class="tool"><b>Power supply</b><label>Battery voltage (V)</label><input id="builderVoltage" type="number" min="1" max="24" step="0.5" value="5"></div>
+   <div class="tool"><b>Circuit arrangement</b><label>Choose layout</label><select id="builderMode"><option value="series">Series circuit</option><option value="parallel">Parallel circuit</option><option value="mixed">Mixed: series + parallel</option></select></div>
+  </div>
+  <div class="notice" style="margin-top:12px">Use this studio for learning and planning low-voltage DC circuits. The calculator models resistor networks only; LEDs, motors, sensors and other parts are shown as components but are not fully simulated.</div>
+  <h3 style="margin-top:18px">Component toolbox</h3>
+  <p class="sub">Choose a branch, then tap a component to add it. You can add several components to each branch.</p>
+  <div class="tools" style="margin-bottom:10px">
+   <div class="tool"><label>Selected branch</label><select id="selectedBranch"><option value="0">Branch 1</option></select></div>
+   <div class="tool"><label>New parallel branch</label><button class="secondary" style="width:100%" onclick="addBranch()">＋ Add branch</button></div>
+  </div>
+  <div class="symptoms" id="componentPalette">
+   <button class="symptom" onclick="addPart('resistor')"><span class="emoji">〰️</span><strong>Resistor</strong><small>Resistance value</small></button>
+   <button class="symptom" onclick="addPart('led')"><span class="emoji">💡</span><strong>LED</strong><small>Light output</small></button>
+   <button class="symptom" onclick="addPart('switch')"><span class="emoji">⏻</span><strong>Switch</strong><small>Open / close</small></button>
+   <button class="symptom" onclick="addPart('motor')"><span class="emoji">⚙️</span><strong>DC motor</strong><small>Motion output</small></button>
+   <button class="symptom" onclick="addPart('buzzer')"><span class="emoji">🔔</span><strong>Buzzer</strong><small>Sound output</small></button>
+   <button class="symptom" onclick="addPart('capacitor')"><span class="emoji">▰</span><strong>Capacitor</strong><small>Charge storage</small></button>
+   <button class="symptom" onclick="addPart('diode')"><span class="emoji">➤</span><strong>Diode</strong><small>One-way current</small></button>
+   <button class="symptom" onclick="addPart('ldr')"><span class="emoji">☀️</span><strong>LDR</strong><small>Light sensing</small></button>
+   <button class="symptom" onclick="addPart('transistor')"><span class="emoji">◉</span><strong>Transistor</strong><small>Switch / amplifier</small></button>
+   <button class="symptom" onclick="addPart('pot')"><span class="emoji">↗</span><strong>Potentiometer</strong><small>Adjustable resistance</small></button>
+   <button class="symptom" onclick="addPart('relay')"><span class="emoji">🔁</span><strong>Relay</strong><small>Electric switch</small></button>
+   <button class="symptom" onclick="addPart('sensor')"><span class="emoji">🌡️</span><strong>Sensor</strong><small>Input device</small></button>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap">
+   <div><h3 style="margin:0">Your circuit workspace</h3><p class="sub" style="margin:3px 0 0">Tap a branch selector to place parts in that path.</p></div>
+   <button class="secondary" onclick="clearBuilder()">Clear design</button>
+  </div>
+  <div id="builderBoard" class="circuit" style="height:auto;min-height:170px;padding:12px;display:block">
+   <p class="sub" style="text-align:center;margin:35px 0">Your workspace is empty. Add components to begin.</p>
+  </div>
+  <div id="wirePanel">
+   <h3 style="margin:0 0 5px">🔌 Connect your wires</h3>
+   <p class="sub" style="margin:0 0 10px">Choose two component terminals to draw a wire between them. This is a visual connection planner, so check the real pinouts before building.</p>
+   <div class="tools">
+    <div class="tool"><label>From component</label><select id="wireFrom"></select></div>
+    <div class="tool"><label>To component</label><select id="wireTo"></select></div>
+    <div class="tool"><label>Wire colour</label><select id="wireColor"><option value="#d94f4f">Red (+)</option><option value="#333b46">Black (−)</option><option value="#2e8bd2">Blue</option><option value="#d69b28">Yellow</option><option value="#32966f">Green</option></select></div>
+   </div>
+   <div class="actions" style="margin-top:9px">
+    <button class="primary" onclick="addWire()">＋ Add wire</button>
+    <button class="secondary" onclick="clearWires()">Remove all wires</button>
+   </div>
+   <div id="wireList"><p class="sub">No custom wires connected yet.</p></div>
+  </div>
+  <div class="actions">
+   <button class="primary" onclick="testCircuit()">Analyse circuit</button>
+   <button class="secondary" onclick="exampleCircuit('series')">Series example</button>
+   <button class="secondary" onclick="exampleCircuit('parallel')">Parallel example</button>
+   <button class="secondary" onclick="saveDesign()">Save design</button>
+   <button class="secondary" onclick="loadDesign()">Load saved</button>
+   <button class="secondary" onclick="exportDesign()">Export summary</button>
+  </div>
+  <div id="builderResult" class="result" style="margin-top:13px"><h4>Studio ready</h4><p>Add components and analyse your design.</p></div>
+  <div class="notice">Important: this is an educational circuit planner, not a certified simulator or safety checker. It does not model breadboard wiring, component pinouts, transient behaviour, microcontroller code or real-world motor/sensor loads. Use only teacher-approved low-voltage projects; never connect this planner to mains electricity.</div>
+ </div>
+</section>
+
+<footer>CIRCUITCARE • STUDENT ELECTRONICS PROJECT<br>Educational simulator — not a replacement for real electrical testing.</footer>
+</main>
+<script>
+const paths={
+led:{title:"LED is not glowing",steps:[
+{q:"Is the battery connected and supplying power?",yes:"next",no:"power"},
+{q:"Are the LED and battery polarities connected correctly?",yes:"next",no:"polarity"},
+{q:"Is a suitable series resistor connected with the LED?",yes:"next",no:"resistor"},
+{q:"Does the LED look damaged or show signs of overheating?",yes:"damaged",no:"connection"}
+]},
+motor:{title:"DC motor is not running",steps:[
+{q:"Is the battery connected and charged?",yes:"next",no:"power"},
+{q:"Are the motor wires firmly connected?",yes:"next",no:"connection"},
+{q:"Is the motor rated for the battery voltage?",yes:"next",no:"rating"},
+{q:"Can the motor shaft move freely when power is disconnected?",yes:"component",no:"mechanical"}
+]},
+buzzer:{title:"Buzzer is silent",steps:[
+{q:"Is the battery connected and charged?",yes:"next",no:"power"},
+{q:"Are the buzzer's positive and negative connections correct (if marked)?",yes:"next",no:"polarity"},
+{q:"Is the buzzer compatible with the supply voltage?",yes:"next",no:"rating"},
+{q:"Is the control signal or switch activating the buzzer?",yes:"component",no:"signal"}
+]},
+intermittent:{title:"Circuit works sometimes",steps:[
+{q:"Does gently moving a wire (with power disconnected between checks) reveal a loose connection?",yes:"connection",no:"next"},
+{q:"Is the battery holder and battery connection secure?",yes:"next",no:"power"},
+{q:"Are any jumper wires visibly damaged or poorly seated?",yes:"wires",no:"next"},
+{q:"Does the problem happen when the component warms up or moves?",yes:"component",no:"inspect"}
+]}
+};
+const advice={
+power:["Power source issue","The battery may be discharged, disconnected or unsuitable.","Check the battery label and polarity. If permitted, test it with an appropriate low-voltage meter or replace it with a known-good battery of the correct rating."],
+polarity:["Polarity may be reversed","The component may be connected opposite to its required polarity.","Disconnect power. Check the + and − markings and reconnect according to the component's polarity diagram."],
+resistor:["Missing or unsuitable LED resistor","An LED needs current limiting in a typical battery circuit.","Disconnect power and add a correctly calculated series resistor. Check the LED and resistor ratings before reconnecting."],
+damaged:["Possible component damage","The LED or another component may have been damaged.","Keep power disconnected. Have the component checked or replace it with a correctly rated part."],
+connection:["Loose or open connection","A wire, breadboard row or terminal may not be making reliable contact.","Disconnect power. Reseat the wires and inspect terminals for looseness, corrosion or breaks."],
+rating:["Voltage rating mismatch","The supply voltage may not match the component's rated operating voltage.","Compare the battery voltage with the motor/buzzer rating. Use only a compatible supply."],
+mechanical:["Possible mechanical obstruction","The motor shaft or attached mechanism may be stuck.","With power disconnected, check for an obstruction. Do not force the shaft or touch moving parts while powered."],
+blocked:["Possible motor or load problem","The motor may be overloaded or the mechanism may be stuck.","Disconnect power. Check the mechanism for obstruction and make sure the motor is suitable for the load."],
+type:["Buzzer type or wiring issue","Some buzzers need a control signal; others sound when supplied with DC power.","Identify whether it is an active or passive buzzer and follow its rated circuit diagram."],
+signal:["Control signal may be missing","The buzzer may not be receiving the required activation signal.","Check the switch, controller output and program logic with power disconnected before rewiring."],
+wires:["Wire or contact issue","A damaged jumper or loose terminal can interrupt current.","Disconnect power and replace damaged wires; make sure each connection is firmly seated."],
+component:["Possible faulty component","The component itself may have failed or may be unsuitable.","Check its specifications and inspect for visible damage. Test or replace only with a correctly rated part."],
+inspect:["Further inspection needed","The fault may depend on movement, temperature or a hidden connection issue.","Stop using the circuit until connections and component ratings have been checked safely."]
+};
+let currentType=null,stepIndex=0,history=[];
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");["diagnose","calculators","components","history","lab","quiz","about","builder"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));}));
+document.querySelectorAll(".symptom").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".symptom").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");currentType=b.dataset.type;stepIndex=0;renderStep();}));
+function renderStep(){let p=paths[currentType],w=document.getElementById("wizard");w.innerHTML=`<div class="question"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:12px;color:var(--cyan)">${p.title}</b><small style="color:var(--muted)">STEP ${stepIndex+1} / ${p.steps.length}</small></div><div class="progress"><span style="width:${stepIndex/p.steps.length*100}%"></span></div><h4>${p.steps[stepIndex].q}</h4><button class="choice" onclick="answer(true)">Yes</button><button class="choice" onclick="answer(false)">No / Not sure</button><button class="secondary" onclick="restart()" style="margin-top:8px">Start over</button></div>`;}
+function answer(yes){let key=paths[currentType].steps[stepIndex][yes?"yes":"no"];if(key!=="next"){showResult(key);return;}stepIndex++;if(stepIndex>=paths[currentType].steps.length){showResult("inspect");return;}renderStep();}
+function showResult(key){let a=advice[key],w=document.getElementById("wizard");w.innerHTML=`<div class="result"><div style="font-size:11px;color:var(--green);font-weight:800;letter-spacing:1px">DIAGNOSTIC RESULT</div><h4>${a[0]}</h4><p>${a[1]}</p><b style="font-size:12px">Suggested next step</b><p>${a[2]}</p><p style="color:#8fb4ca">This is a possible cause based on your answers, not a confirmed measurement.</p></div><div class="actions"><button class="primary" onclick="saveResult('${a[0].replace(/'/g,"")}')">Save result</button><button class="secondary" onclick="restart()">New diagnosis</button></div>`;}
+function saveResult(result){history.unshift({type:paths[currentType].title,result,date:new Date().toLocaleString()});document.getElementById("historyList").innerHTML=history.map(h=>`<div class="history-item"><b>${h.type}</b><br>${h.result}<br><small style="color:var(--muted)">${h.date}</small></div>`).join("");document.getElementById("wizard").insertAdjacentHTML("beforeend",'<p style="color:var(--green);font-size:12px">✓ Result saved in this session.</p>');}
+function restart(){if(!currentType)return;stepIndex=0;renderStep();}
+function clearHistory(){history=[];document.getElementById("historyList").innerHTML='<p class="sub">No diagnosis completed yet.</p>';}
+function calcCurrent(){let v=Number(document.getElementById("voltage").value),r=Number(document.getElementById("resistance").value),o=document.getElementById("currentOut");o.textContent=v>0&&r>0?`Current: ${(v/r*1000).toFixed(2)} mA`:"Enter positive voltage and resistance.";}
+function calcResistor(){let v=Number(document.getElementById("supply").value),f=Number(document.getElementById("forward").value),m=Number(document.getElementById("milliamps").value),o=document.getElementById("resistorOut");if(v>f&&m>0){let r=(v-f)/(m/1000);o.textContent=`Minimum estimate: ${r.toFixed(0)} Ω`; }else{o.textContent="Check values: supply must exceed LED voltage."}}
+
+let labSwitchOn=true;
+function toggleLabSwitch(){labSwitchOn=!labSwitchOn;document.getElementById("switchBtn").textContent="Switch: "+(labSwitchOn?"ON":"OFF");runLab();}
+function resetLab(){document.getElementById("labVoltage").value=9;document.getElementById("labResistance").value=470;document.getElementById("labLedV").value=2;document.getElementById("labLedI").value=10;labSwitchOn=true;document.getElementById("switchBtn").textContent="Switch: ON";document.getElementById("labResult").innerHTML="<h4>Ready to simulate</h4><p>Default values restored.</p>";document.getElementById("labGlow").setAttribute("opacity",".08");}
+function runLab(){
+ const v=Number(document.getElementById("labVoltage").value),r=Number(document.getElementById("labResistance").value),vf=Number(document.getElementById("labLedV").value),target=Number(document.getElementById("labLedI").value),out=document.getElementById("labResult"),glow=document.getElementById("labGlow");
+ if(!(v>0&&r>0&&vf>=0&&target>0)){out.innerHTML="<h4>Check your values</h4><p>Enter positive values for voltage, resistance and target current.</p>";glow.setAttribute("opacity",".08");return;}
+ if(!labSwitchOn){out.innerHTML="<h4>Switch is OFF</h4><p>The simulated circuit is open, so current is 0 mA.</p>";glow.setAttribute("opacity",".08");return;}
+ if(v<=vf){out.innerHTML="<h4>LED is OFF in this model</h4><p>The supply voltage must exceed the LED forward voltage in this simplified model.</p>";glow.setAttribute("opacity",".08");return;}
+ const ma=((v-vf)/r)*1000,power=((v-vf)*(v-vf)/r)*1000,status=ma>target*1.2?"Current above target":ma<target*.5?"Current below target":"Current near target";
+ out.innerHTML=`<h4>${status}</h4><p>Estimated LED current: <b>${ma.toFixed(2)} mA</b><br>Resistor power dissipation: <b>${power.toFixed(2)} mW</b><br>Target current: <b>${target} mA</b></p><p>${ma>target*1.2?"Consider a higher resistor value and verify the LED's maximum rating.":ma<target*.5?"The LED may appear dim in a real circuit; check its datasheet.":"The estimated current is reasonably close to your target."}</p>`;
+ glow.setAttribute("opacity",ma>target*1.2?".35":".9");
+}
+const quizQuestions=[
+{q:"What is the main purpose of a resistor in a typical LED circuit?",a:["To store charge","To limit current","To create sound"],c:1,w:"A series resistor limits current and helps protect the LED."},
+{q:"Which instrument is commonly used to measure voltage?",a:["Voltmeter","Thermometer","Ammeter only"],c:0,w:"A voltmeter measures potential difference between two points."},
+{q:"What does an open circuit mean?",a:["An unbroken path","The path is interrupted","The battery is full"],c:1,w:"An open circuit has a break in its conducting path."},
+{q:"Which component converts electrical energy into rotation?",a:["Resistor","LED","DC motor"],c:2,w:"A DC motor converts electrical energy into mechanical rotation."},
+{q:"What is the unit of electrical resistance?",a:["Ohm","Watt","Ampere"],c:0,w:"Resistance is measured in ohms, represented by Ω."},
+{q:"Which formula represents Ohm's Law?",a:["V = I × R","P = m × g","F = m × a"],c:0,w:"Ohm's Law states that voltage equals current multiplied by resistance."}
+];
+let quizIndex=0,quizPoints=0,quizLocked=false;
+function renderQuiz(){
+ const area=document.getElementById("quizArea");
+ document.getElementById("quizCount").textContent=quizIndex<quizQuestions.length?`QUESTION ${quizIndex+1} / ${quizQuestions.length}`:"QUIZ COMPLETE";
+ document.getElementById("quizScore").textContent="SCORE: "+quizPoints;
+ document.getElementById("quizProgress").style.width=(quizIndex/quizQuestions.length*100)+"%";
+ if(quizIndex>=quizQuestions.length){area.innerHTML=`<div class="result"><h4>Challenge completed!</h4><p>You scored <b>${quizPoints} out of ${quizQuestions.length}</b>.</p><p>${quizPoints>=5?"Excellent understanding!":quizPoints>=3?"Good effort. Review and try again.":"Keep learning and try again."}</p></div>`;return;}
+ quizLocked=false;const q=quizQuestions[quizIndex];
+ area.innerHTML=`<div class="question"><h4>${q.q}</h4>${q.a.map((a,i)=>`<button class="choice" onclick="chooseAnswer(${i})">${a}</button>`).join("")}<div id="quizFeedback"></div></div>`;
+}
+function chooseAnswer(i){if(quizLocked)return;quizLocked=true;const q=quizQuestions[quizIndex],ok=i===q.c;if(ok)quizPoints++;document.getElementById("quizFeedback").innerHTML=`<div class="result" style="margin-top:12px"><h4 style="color:${ok?"var(--green)":"var(--orange)"}">${ok?"Correct!":"Not quite."}</h4><p>${q.w}</p><button class="primary" onclick="nextQuestion()">Next question</button></div>`;document.getElementById("quizScore").textContent="SCORE: "+quizPoints;}
+function nextQuestion(){quizIndex++;renderQuiz();}
+function restartQuiz(){quizIndex=0;quizPoints=0;renderQuiz();}
+renderQuiz();
+
+
+const partMeta={
+ resistor:{name:"Resistor",symbol:"R",desc:"Limits current. For an LED indicator, a series resistor is normally required."},
+ led:{name:"LED",symbol:"LED",desc:"Light output component. Observe polarity and its forward-voltage/current ratings."},
+ switch:{name:"Switch",symbol:"SW",desc:"Opens or closes the current path."},
+ motor:{name:"DC motor",symbol:"M",desc:"Converts electrical energy into motion. Starting/stall current can be much higher than running current."},
+ buzzer:{name:"Buzzer",symbol:"BZ",desc:"Sound output. Confirm whether it is active or passive and check its rated voltage."},
+ capacitor:{name:"Capacitor",symbol:"C",desc:"Stores charge. Some capacitors are polarised; observe polarity and voltage rating."},
+ diode:{name:"Diode",symbol:"D",desc:"Conducts mainly in one direction. Check its orientation and current rating."},
+ ldr:{name:"LDR",symbol:"LDR",desc:"Light-sensitive resistor. Usually used in a divider or sensing circuit."},
+ transistor:{name:"Transistor",symbol:"Q",desc:"Can switch or amplify. Correct pinout and base/gate drive are important."},
+ pot:{name:"Potentiometer",symbol:"POT",desc:"Adjustable resistor. Check its pin arrangement and resistance value."},
+ relay:{name:"Relay",symbol:"K",desc:"Electrically operated switch. Coil voltage and contact ratings must match the design."},
+ sensor:{name:"Sensor",symbol:"S",desc:"A generic sensor block. Exact supply and signal requirements depend on the sensor model."}
+};
+let builderBranches=[[]], builderNextId=1, builderWires=[];
+const builderDefaults={resistor:220,led:0,switch:0,motor:0,buzzer:0,capacitor:0,diode:0,ldr:10000,transistor:0,pot:1000,relay:0,sensor:0};
+function selectedBranch(){return Math.max(0,Math.min(builderBranches.length-1,Number(document.getElementById("selectedBranch").value)||0));}
+function syncBranchPicker(){
+ const s=document.getElementById("selectedBranch"),old=selectedBranch();
+ s.innerHTML=builderBranches.map((b,i)=>`<option value="${i}">Branch ${i+1} (${b.length} parts)</option>`).join("");
+ s.value=String(Math.min(old,builderBranches.length-1));
+}
+function addBranch(){
+ if(builderBranches.length>=6){alert("The learning planner supports up to 6 branches.");return;}
+ builderBranches.push([]);syncBranchPicker();document.getElementById("selectedBranch").value=String(builderBranches.length-1);renderBuilder();
+}
+function addPart(type){
+ const total=builderBranches.reduce((n,b)=>n+b.length,0);
+ if(total>=24){alert("For a clear mobile layout, use up to 24 components.");return;}
+ builderBranches[selectedBranch()].push({type,id:builderNextId++,value:builderDefaults[type]??0});
+ renderBuilder();
+}
+function removePart(branch,id){builderBranches[branch]=builderBranches[branch].filter(p=>p.id!==id);builderWires=builderWires.filter(w=>w.a!==id&&w.b!==id);renderBuilder();}
+function updatePartValue(branch,id,value){
+ const p=builderBranches[branch].find(x=>x.id===id);if(p)p.value=Math.max(0,Number(value)||0);
+}
+function renderBuilder(){
+ syncBranchPicker();
+ const board=document.getElementById("builderBoard"),mode=document.getElementById("builderMode").value;
+ const total=builderBranches.reduce((n,b)=>n+b.length,0);
+ if(!total){board.innerHTML='<p class="sub" style="text-align:center;margin:35px 0">Your workspace is empty. Add components from the toolbox.</p>';refreshWireControls();return;}
+ const branchHTML=builderBranches.map((branch,bi)=>{
+  const parts=branch.map((p,i)=>{const m=partMeta[p.type]||{name:p.type,symbol:"•"};
+   const val=["resistor","pot","ldr"].includes(p.type)?`<label style="display:block;color:var(--muted);font-size:10px;margin-top:6px">Resistance (Ω)<br><input aria-label="Resistance in ohms" type="number" min="1" max="1000000" value="${p.value}" onchange="updatePartValue(${bi},${p.id},this.value)" style="width:88px;border-radius:6px;padding:5px"></label>`:"";
+   return `<div class="student-part" style="display:inline-block;vertical-align:middle;margin:5px;padding:9px;border-radius:10px;min-width:94px;text-align:center"><span class="terminal"></span><div style="font-size:23px;color:var(--cyan);margin:2px">${m.symbol}</div><b style="font-size:11px">${m.name}</b><div style="font-size:9px;color:var(--muted)">Part ${i+1} • ID ${p.id}</div>${val}<span class="terminal"></span><br><button class="secondary" style="padding:4px 7px;font-size:10px;margin-top:7px" onclick="removePart(${bi},${p.id})">Remove</button></div>${i<branch.length-1?'<span class="wire-segment">━━━━●━━━━</span>':''}`;
+  }).join("");
+  return `<div class="branch-card" style="margin:9px 0;padding:10px;border-radius:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:11px;color:var(--cyan)">BRANCH ${bi+1}</b><button class="secondary" style="padding:5px 8px;font-size:10px" onclick="document.getElementById('selectedBranch').value='${bi}';renderBuilder()">Select branch</button></div><div style="text-align:center;padding:8px 2px;overflow-x:auto;white-space:nowrap">${parts||'<span style="font-size:11px;color:var(--muted)">Empty branch — select it and add parts</span>'}</div></div>`;
+ }).join("");
+ const arrangement=mode==="series"?"SERIES • one path":mode==="parallel"?"PARALLEL • branches share the supply":"MIXED • series parts inside parallel branches";
+ board.innerHTML=`<div style="text-align:center"><div style="font-size:10px;color:var(--muted);letter-spacing:1px">BATTERY: ${Number(document.getElementById("builderVoltage").value)||"?"} V &nbsp; • &nbsp; ${arrangement}</div>${branchHTML}<div style="font-size:10px;color:var(--muted)">Total components: ${total} &nbsp; | &nbsp; Wire links: ${builderWires.length}</div></div>`;
+ refreshWireControls();renderWireList();
+}
+function allBuilderParts(){return builderBranches.flatMap((b,bi)=>b.map(p=>({id:p.id,branch:bi,type:p.type,name:(partMeta[p.type]||{name:p.type}).name})));}
+function refreshWireControls(){
+ const parts=allBuilderParts(),from=document.getElementById("wireFrom"),to=document.getElementById("wireTo");
+ if(!from||!to)return;
+ const opts=parts.map(p=>`<option value="${p.id}">${p.name} • Part ${p.id} • Branch ${p.branch+1}</option>`).join("");
+ from.innerHTML=opts||'<option value="">Add components first</option>';to.innerHTML=opts||'<option value="">Add components first</option>';
+ if(parts.length>1)to.selectedIndex=1;
+}
+function addWire(){
+ const a=Number(document.getElementById("wireFrom").value),b=Number(document.getElementById("wireTo").value),color=document.getElementById("wireColor").value;
+ if(!a||!b||a===b){alert("Choose two different components to connect.");return;}
+ if(builderWires.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a))){alert("These components already have a wire link.");return;}
+ builderWires.push({id:Date.now()+Math.floor(Math.random()*1000),a,b,color});renderWireList();
+ const count=document.querySelector("#builderBoard div[style*='text-align:center']");if(count)renderBuilder();
+}
+function removeWire(id){builderWires=builderWires.filter(w=>w.id!==id);renderBuilder();}
+function clearWires(){builderWires=[];renderBuilder();}
+function renderWireList(){
+ const el=document.getElementById("wireList");if(!el)return;
+ const parts=allBuilderParts();
+ if(!builderWires.length){el.innerHTML='<p class="sub">No custom wires connected yet. The short coloured links between parts show the suggested path inside each branch.</p>';return;}
+ el.innerHTML=builderWires.map(w=>{const a=parts.find(p=>p.id===w.a),b=parts.find(p=>p.id===w.b);if(!a||!b)return "";
+  return `<div class="wire-item"><span class="wire-swatch" style="background:${w.color}"></span><span><b>${a.name} #${a.id}</b> ↔ <b>${b.name} #${b.id}</b></span><button class="secondary" style="margin-left:auto;padding:4px 7px;font-size:10px" onclick="removeWire(${w.id})">Remove</button></div>`;
+ }).join("");
+}
+function clearBuilder(){builderBranches=[[]];syncBranchPicker();renderBuilder();document.getElementById("builderResult").innerHTML="<h4>Workspace cleared</h4><p>Start a new circuit design.</p>";}
+function exampleCircuit(kind){
+ document.getElementById("builderVoltage").value=6;
+ document.getElementById("builderMode").value=kind;
+ builderBranches=kind==="series"?[[{type:"resistor",id:builderNextId++,value:220},{type:"led",id:builderNextId++,value:0},{type:"switch",id:builderNextId++,value:0}]]:[[ {type:"resistor",id:builderNextId++,value:220} ],[{type:"resistor",id:builderNextId++,value:330} ]];
+ renderBuilder();testCircuit();
+}
+function resistorEquivalent(){
+ const mode=document.getElementById("builderMode").value;
+ const branchRs=builderBranches.map(b=>b.filter(p=>["resistor","pot","ldr"].includes(p.type)).reduce((s,p)=>s+(Number(p.value)||0),0));
+ if(mode==="series")return {req:branchRs.flat().reduce((a,b)=>a+b,0),branchRs};
+ if(mode==="parallel"){
+  const vals=branchRs.filter(x=>x>0);return {req:vals.length?1/vals.reduce((s,x)=>s+1/x,0):0,branchRs};
+ }
+ const vals=branchRs.filter(x=>x>0);return {req:vals.length?1/vals.reduce((s,x)=>s+1/x,0):0,branchRs};
+}
+function testCircuit(){
+ const result=document.getElementById("builderResult"),v=Number(document.getElementById("builderVoltage").value),mode=document.getElementById("builderMode").value;
+ const total=builderBranches.reduce((n,b)=>n+b.length,0),types=builderBranches.flat().map(p=>p.type),issues=[],notes=[];
+ if(!total){result.innerHTML="<h4>Nothing to analyse</h4><p>Add components to your workspace first.</p>";return;}
+ if(!(v>0&&v<=24))issues.push("Enter a supply voltage from 1 V to 24 V for this low-voltage learning tool.");
+ if(mode==="series"&&builderBranches.length>1)notes.push("Series mode displays one electrical path; extra branch rows are ignored by the simplified resistor calculation. Choose mixed or parallel to analyse multiple branches.");
+ if(types.includes("led")&&!types.includes("resistor"))issues.push("An LED is present but no resistor is shown. A current-limiting resistor is normally required.");
+ if(types.includes("motor"))notes.push("Motor current and starting current are not modelled. A suitable driver may be required.");
+ if(types.includes("buzzer"))notes.push("Confirm whether the buzzer is active or passive and check its rated voltage.");
+ if(types.includes("capacitor"))notes.push("Capacitor charge/discharge behaviour and polarity are not simulated.");
+ if(types.includes("transistor"))notes.push("Transistor pinout, biasing and base/gate drive are not simulated.");
+ if(types.includes("relay"))notes.push("Relay coil current and driver requirements are not simulated.");
+ if(types.includes("sensor"))notes.push("Sensor supply and signal compatibility depend on the exact model.");
+ if(types.includes("diode"))notes.push("Diode direction matters; the planner does not check its orientation.");
+ if(!types.some(t=>["led","motor","buzzer"].includes(t)))notes.push("No obvious output device is included. Decide what the circuit should do.");
+ const calc=resistorEquivalent(),hasNonResistive=types.some(t=>!["resistor","pot","ldr"].includes(t));
+ let calcHTML="";
+ if(calc.req>0&&v>0&&v<=24){
+  const current=v/calc.req, power=v*current;
+  calcHTML=`<p><b>Resistor-only estimate</b><br>Equivalent resistance: <b>${calc.req.toFixed(2)} Ω</b><br>Estimated current: <b>${(current*1000).toFixed(2)} mA</b><br>Total resistor-network power: <b>${power.toFixed(3)} W</b></p>`;
+  if(power>0.125)notes.push("Estimated resistor-network power is above 0.125 W. Check the actual resistor power ratings before building.");
+ } else if(hasNonResistive)calcHTML="<p>Resistor-network estimate unavailable or incomplete. Add resistors with values to calculate a simplified equivalent resistance.</p>";
+ const status=issues.length?"Needs review":"Basic analysis complete";
+ result.innerHTML=`<h4 style="color:${issues.length?"var(--orange)":"var(--green)"}">${status}</h4><p>Arrangement: <b>${mode.toUpperCase()}</b><br>Branches: <b>${builderBranches.length}</b><br>Components: <b>${total}</b><br>Supply: <b>${v||"—"} V</b></p>${calcHTML}${issues.length?'<b style="font-size:12px">Review these points</b><ul>'+issues.map(x=>`<li>${x}</li>`).join("")+'</ul>':''}${notes.length?'<b style="font-size:12px">Design notes</b><ul>'+notes.map(x=>`<li>${x}</li>`).join("")+'</ul>':''}<p style="color:var(--muted)">The current estimate treats the entered resistors as ideal resistors. It is not a complete simulation of the displayed components.</p>`;
+}
+function saveDesign(){
+ const data={voltage:document.getElementById("builderVoltage").value,mode:document.getElementById("builderMode").value,branches:builderBranches,wires:builderWires};
+ try{localStorage.setItem("circuitcare_design_v4",JSON.stringify(data));document.getElementById("builderResult").innerHTML="<h4>Design saved on this device</h4><p>You can load it again in this browser using Load saved.</p>";}
+ catch(e){document.getElementById("builderResult").innerHTML="<h4>Save unavailable</h4><p>Your browser may block local storage for this file. Use Export summary instead.</p>";}
+}
+function loadDesign(){
+ try{const raw=localStorage.getItem("circuitcare_design_v4");if(!raw)throw new Error("No saved design found.");const d=JSON.parse(raw);builderBranches=Array.isArray(d.branches)?d.branches:[[]];builderWires=Array.isArray(d.wires)?d.wires:[];document.getElementById("builderVoltage").value=d.voltage||5;document.getElementById("builderMode").value=d.mode||"series";renderBuilder();document.getElementById("builderResult").innerHTML="<h4>Saved design loaded</h4><p>Your previous workspace is back.</p>";}
+ catch(e){document.getElementById("builderResult").innerHTML=`<h4>Could not load</h4><p>${e.message}</p>`;}
+}
+function exportDesign(){
+ const mode=document.getElementById("builderMode").value,v=document.getElementById("builderVoltage").value;
+ const lines=[`CircuitCare design`,`Supply: ${v} V`,`Arrangement: ${mode.toUpperCase()}`];
+ builderBranches.forEach((b,i)=>lines.push(`Branch ${i+1}: `+(b.length?b.map(p=>{const m=partMeta[p.type]||{name:p.type};return m.name+(["resistor","pot","ldr"].includes(p.type)?` (${p.value} ohm)`:"");}).join(" -> "):"empty")));
+ builderWires.forEach(w=>lines.push(`Wire: component ${w.a} to component ${w.b} (${w.color})`));
+ const textOut=lines.join("\n");
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(textOut).then(()=>document.getElementById("builderResult").innerHTML="<h4>Design summary copied</h4><p>Paste it into your project report or notes.</p>").catch(()=>showExportText(textOut));}
+ else showExportText(textOut);
+}
+function showExportText(t){document.getElementById("builderResult").innerHTML=`<h4>Design summary</h4><textarea style="width:100%;min-height:120px;background:#10131b;color:white;border:1px solid #55516b;border-radius:8px;padding:9px">${t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea><p>Copy this summary into your report.</p>`;}
+document.getElementById("builderVoltage").addEventListener("input",renderBuilder);
+document.getElementById("builderMode").addEventListener("change",renderBuilder);
+document.getElementById("selectedBranch").addEventListener("change",renderBuilder);
+
+</script>
+</body>
+</html>
